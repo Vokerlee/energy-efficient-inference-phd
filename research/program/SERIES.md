@@ -144,9 +144,9 @@ need timely ports. The suffix cannot hold partial sums.
 [a justified width](history/V4.md#v4-028).
 Each graph needs a route preserving
 [observable distinctions](history/V2.md#v2-162). [Early information](history/V2.md#v2-167) can save
-live rows. [Windows](history/V2.md#v2-190) bound every spatial
-scan. [Permutations](history/V2.md#v2-191) can preserve
-the raster cost at fixed global counts.
+live rows. [Windows](history/V2.md#v2-190) admit
+[adaptive replay bounds](history/V2.md#v2-192).
+[Counts](history/V2.md#v2-191) can preserve the raster cost.
 [Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019)
 checks differ in scope. [Compilation](history/V2.md#v2-189)
 accounts for occupancy and [where data are restored](derivations/activation-record-placement.md).

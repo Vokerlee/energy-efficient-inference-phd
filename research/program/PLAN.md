@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a compiler use adaptive replay to evade the [packet law](../results.md#two-ordered-interfaces) at negligible cost?
-- **Known.** [TAESD](../applications.md#taesd-residual-output) admits 1,418 repeated visits where one pass is impossible. A single completed packet can hide distinctions required across several possible continuations.
-- **Next.** Price actual repeated visits when their addresses depend on the input. Require one hard execution. Test whether a continuation argument can charge the same site twice or require mutually incompatible completions.
-- **Stop.** State exactly which order and numerical assumptions survive. Do not equate the cost of replay with the size of the union of hypothetical reads.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a shared input itself force storage after fusing an entire residual block?
+- **Known.** [TAESD](../applications.md#taesd-residual-output) treated the skip as an independent operand. [Adaptive replay](../results.md#adaptive-spatial-replay) has an asymptotic price but its constants do not size the buffer.
+- **Next.** Seek inputs identical to the quantized path yet visible through the identity branch. Derive when a later change can delay delivery. Freeze a test of the complete block and compare a shared ring against separate stores and paid repeat reads.
+- **Stop.** If the actual skip erases these distinctions or the packet can retire early, withdraw the exclusion. Do not select another block. State which compiler controls avoid added hardware.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | The tighter endpoint sets the packet traffic law. | Derive constraints after fusion and replay. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One pass and replay differ at a real receiver. | Price adaptive reads. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | The tighter endpoint sets the packet traffic law. | Derive constraints after fusion. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Adaptive reads obey the combined traffic law. | Obtain a finite shared-input bound. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A decoder prediction survives skip and ReLU. | Bound transfer to correlated inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Equal ranks and histograms do not fix traffic. | Test deployment after legal compiler rewrites. |
 | [V5 · Application](ASSESSMENT.md#v5) | Adjacent reductions can reverse the ranking. | Establish a binding interface constraint. |

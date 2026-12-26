@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Adaptive spatial replay
+
+[Proof](../notes/core/paying-for-adaptive-replays-of-spatial-inputs.pdf) · [TeX](../notes/core/paying-for-adaptive-replays-of-spatial-inputs.tex) ·
+[One-visit predecessor](#two-ordered-interfaces)
+
+Allow arbitrary adaptive re-reads of an immutable site with no
+first-visit tag. Count repeated visits plus auxiliary transfers.
+Under the same finite product alphabet, numerical tests, storage
+interval and mandatory packets, the optimal worst case remains
+Θ(N² / (1 + min(I, J))). I bounds first visits only. Every site
+must be visited. A program with just replay or just an auxiliary
+store can attain the rate.
+
+Several continuations disclose the earlier words but the code
+charges a constant times the expected actual repeated visits.
+[Directed paths](../literature/papers/2026-zhang-oriented-flows.md)
+with overlapping exclusions require a separate [planar cut](../literature/papers/2023-erickson-planar-cuts.md)
+argument. The law gives no useful finite lower count by itself.
+[TAESD](applications.md#taesd-residual-output) supplies a feasible
+program whose number of repeated visits need not be optimal.
+
 ## Distance between scales
 
 [Derivation](../notes/core/the-distance-between-activation-scales.pdf) · [TeX](../notes/core/the-distance-between-activation-scales.tex) ·

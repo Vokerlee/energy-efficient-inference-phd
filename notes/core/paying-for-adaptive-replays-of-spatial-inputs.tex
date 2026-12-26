@@ -1,0 +1,486 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\bits}{\log_2}
+\newcommand{\Sset}{\mathcal S}
+\setlength{\emergencystretch}{2em}
+\title{Paying for adaptive replays of spatial inputs\\
+\large When reading the source again does and does not replace a second store}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can keep an original tensor readable and request earlier
+sites only when a later value makes them necessary. A proof that
+counts every address it might request over all possible futures
+can greatly overstate the actual cost. We price the reads of one
+execution. The main device is a code for several continuations of
+one history. It charges repeated sites without a bitmap of past
+visits. A spatial argument then makes the price recur across an
+image, even when addresses are chosen from the data.
+
+\section{Claim and scope}
+
+Use the \href{when-both-ends-constrain-spatial-order.pdf}{two-order interface}
+with one change. The source now permits arbitrary repeated visits.
+Take an even $N$ by $N$ image, rows and columns indexed from zero.
+Each site has a word from a fixed finite alphabet $\A$. All
+assignments are legal. Each output center has a fixed-radius
+square window, $r\ge1$, with fixed padding. Its required packet
+is an exact function of the window. It can include nonlinear
+transforms, a late scale, matrix multiplication and rounding.
+
+Every site must be visited at least once. First visits have row
+at most $f+I$, where $f$ is the first row not yet fully visited.
+Repeated visits may address \emph{any} earlier site. The source
+returns only the word, with no tag saying whether it is new.
+Each packet must be delivered once, as a whole, to a write-only
+destination. Its row is at most $q+J$, where $q$ is the first
+row not yet fully delivered. Both leads range from zero to $N-1$.
+
+The deterministic program may choose its queries, code and order
+adaptively. Its fast state has $B=bN+o(N)$ bits, including all
+control, addresses, pending computations and usable timing.
+Immutable instructions and parameters are given. No hidden advice,
+output feedback or other mutable state is available except an
+optional auxiliary store with fixed initial state. It changes
+only through writes, each from an alphabet of size at most $2^p$
+including addressing information affecting future replies.
+A nonmutating read gives at most $p$ bits. Here $p\ge1$ is fixed.
+Let $W,R$ count writes and reads there, and $D$ count repeat
+visits to the source. We exclude the compulsory input and output
+and compare $W+R+D$. A unit of this count is not a time estimate.
+
+\paragraph{Numerical premise.}
+There is a subset $\U\subseteq\A$ of $K>1$ early words.
+Set $\lambda=\bits K$. Whenever the seen taps of a window
+are early and at least one tap remains unseen, require two tests.
+\begin{enumerate}
+\item Some fillings of the holes give different packets. Thus
+delivery must wait.
+\item With every other seen value fixed, any two early words at
+a seen corner can be distinguished by some common filling of the
+holes. This holds in each corner direction.
+\end{enumerate}
+Remote words do not affect these tests. A filling can depend on
+the pair and may use words outside $\U$. A site record of $u$
+bits suffices to compute a packet from the window records with
+$o(N)$ extra fast bits. Assume $ru<b<2r\lambda$.
+
+\begin{theorem}\label{th:main}
+Uniformly over both leads, the minimum worst-case cost is
+\[
+           \Theta\!\left(\frac{N^2}{1+\min(I,J)}\right).
+\]
+The lower bound allows arbitrary mixtures of adaptive replay and
+auxiliary transfers. Replay alone attains the rate. So does
+auxiliary storage alone when sequential streams of $O(N)$ records
+with $O(1)$ messages per record are available.
+\end{theorem}
+
+A materialized input can therefore remove the need for a spill
+buffer without eliminating the order of growth of extra traffic.
+First visits and rereads are distinguished by an observer for
+accounting. The program need not know the distinction.
+
+\section{The cost of one interval}
+
+Draw words independently with law $\mu$. If $\A\ne\U$, put
+mass $1-\epsilon$ uniformly on $\U$ and mass $\epsilon>0$
+uniformly on the rest. Otherwise use uniform early words and set
+$\epsilon=0$. Define
+\[
+ c=-\bits\min_{x\in\A}\mu(x),\qquad
+ \ell=-\bits\bigl((1-\epsilon)/K+\epsilon\bigr).
+\]
+The positive $\epsilon$ can be arbitrarily small but is fixed
+independently of image size. Then $\ell$ is close to $\lambda$.
+
+Take two successive stopping events recognizable from the history
+of a run, initially allowing the observer the complete history.
+Call a site fresh if its first visit is between these events.
+Fix one sign pair $d\in\{-1,1\}^2$. A fresh site $i$ is exposed
+at the second stop if $i+rd$ is a valid center, its window has a
+hole and every seen tap there is early. Write $F$ for their count.
+Write $H$ for the number of distinct fresh sites queried again
+\emph{after} the second stop, at any later time. Let $w$ be the
+writes between the stops.
+
+\begin{lemma}[Multiple continuations]\label{le:many}
+For each fixed $0<\delta<1$ there is a constant $C$ independent
+of $N$, the program and the stops, such that
+\[
+ (1-\delta)\ell\,\E F
+       \le B+1+(p+1)\E w+C\,\E H.                 \tag{2}
+\]
+The direction may be chosen at the second stop at a cost of
+two more bits on the right.
+\end{lemma}
+
+\begin{proof}
+Condition on the entire history at the first stop. All already
+visited words are now known to a decoder. Run to the second
+stop. Let $V$ denote the fresh sites and $U$ the sites still
+unvisited. Take $k$ independent assignments to $U$ from $\mu$,
+continuing the same stopped state to completion on each. We encode
+the fresh prefix and these $k$ completions. Their joint probability
+is the product of the masses of the words on $V$ once and on
+$U$ in each trial. The visited sets themselves require no
+probability factor. The program and the stop are deterministic
+given the sequence of replies. The sets may depend on the input.
+
+\paragraph{Code.}
+A description with mass $a$ costs $-\bits a$ bits. At any decoding
+choice distribute total mass at most one among its options.
+Expected cost is at least the entropy of the object, by concavity
+of the logarithm. Use the following description.
+\begin{enumerate}
+\item Send the fast state, the list of intervening auxiliary
+writes with unary length and, if needed, the direction.
+Their cost is at most $B+1+(p+1)w$ plus the direction.
+The decoder can start each continuation with the same auxiliary
+contents.
+\item Simulate each continuation to termination. On the first
+query \emph{within this trial} of any site unknown at the first
+stop, describe its word with mass $\mu(x)$. Reuse that word for
+the rest of this trial. Do this even if another trial asked
+the same question. The decoder need not recognize repeats of
+the prefix. It learns the packets delivered in each trial.
+\item Consider the sites unknown at the first stop and queried in
+none of the trials. Each must belong to $V$, since every missing
+site must be visited. Describe their common words in decreasing
+order of $d\cdot i$. For $i$ with valid center $i+rd$ delivered
+in every continuation, restrict $\mu$ to words consistent with
+all these packets and renormalize it. Otherwise use $\mu$.
+\end{enumerate}
+
+To see why the last step can be decoded, every other in-grid tap
+$j$ of this window satisfies $d\cdot j>d\cdot i$. Its values
+are already available. If queried in every trial, use the replies
+from the respective trials. If queried in only some, it must have
+been visited before the trials and hence has one common value.
+Sites absent from every trial have been decoded earlier in the
+order or were known at the first stop. At the end, all complete
+trial inputs are known. Replaying the prefix with the first
+input recovers the second stop, including $V,U$. Thus the code
+recovers precisely the claimed object without transmitting
+a mask of old queries.
+
+\paragraph{Cost relative to the product probability.}
+Step two charges each site of $U$ exactly once per trial.
+It also charges at most $c$ bits each time a fresh site is first
+queried in a trial. Let $H_s$ count such sites in trial $s$.
+Every remaining fresh word is encoded at no greater cost than
+its original product cost. If the packet tests leave at most
+one early possibility, the mass before renormalization is at
+most $(1-\epsilon)/K+\epsilon$, saving at least $\ell$ bits.
+
+For a fixed prefix, each exposed site and each competing early
+value have a distinguishing filling of at most $(2r+1)^2$ words.
+One independent continuation realizes it with probability at least
+$\pi=2^{-c(2r+1)^2}$. Choose $k$ so that
+$(K-1)(1-\pi)^k\le\delta$. By a union bound the expected number
+of exposed sites whose tests isolate their early word is at
+least $(1-\delta)F$. The success events need not be independent
+across sites. A site queried again in any trial may lose this
+saving, a loss of at most $\ell\sum_s H_s$ in the guaranteed
+total saving. This subtraction avoids conditioning the success
+probability on the absence of a query.
+
+Comparing the expected description length with the expected
+negative logarithm of the product probability gives (2) with
+$C=k(c+\ell)$, since each trial has the original continuation
+law and $\E H_s=\E H$. Average over starting histories.
+\end{proof}
+
+\paragraph{Why the cost belongs to one run.}
+For disjoint successive intervals a site is fresh only once.
+Therefore $\sum_i H_i\le D$ on each actual run, even if a replay
+occurs many intervals later. The same holds in expectation.
+Equation (2) uses the expected cost of an actual continuation
+multiplied by a fixed constant. Maximizing a separate cost for
+each possible distinguishing request would not justify a sum.
+
+\paragraph{One cut with no assumptions about order.}
+There is a useful variant for a single stop from the initial
+state. Use independent uniform early words until a stopping rule
+and full $\mu$ thereafter. In the proof, charge $\mu$ in step
+two and uniform early mass in step three. The fresh prefix uses
+early mass in the product probability. Its isolated words save
+$\lambda$ in place of $\ell$. The same bound holds with
+$C=k(c+\lambda)$. This input law is valid since the choice to
+stop uses no future values.
+
+Apply the
+\href{memory-across-unfinished-convolution-windows.pdf}{directed spatial cut}
+to the order of first visits. Stop when some orientation first
+exposes at least $2rN-13r^2+5r$ sites. The repeated visits do not
+alter the combinatorial cut. For small enough $\delta$,
+$(1-\delta)2r\lambda>b$. The single-stop inequality forces
+$\Omega(N)$ worst-case writes plus replays for all $I,J$.
+
+\section{Keeping many usable paths on one input}
+
+To add charges at many stops we now use the same iid law $\mu$
+throughout. Words outside $\U$ help disclose a difference but
+may spoil exposure at nearby sites. A single fixed column is
+unlikely to stay clean along a tall image. Instead allow paths
+to move down or diagonally down and right. In $2r$ steps their
+horizontal displacement is between zero and $2r$. Thus any hole
+within the next $2r$ steps belongs to the window shifted down
+and right from the earlier path site.
+
+Work in the first $n=N-r$ columns and all $N$ rows. Call a
+vertex clean if all image words within distance $2r$ in the
+maximum norm are early. Count only in-grid words. The definition
+inspects the full input for analysis. It gives the program no
+information.
+
+\begin{lemma}[Clean directed paths]\label{le:paths}
+For any fixed $\eta>0$ and sufficiently small $\epsilon$, with
+probability tending to one there are at least $(1-\eta)n$
+vertex-disjoint clean paths from the top to the bottom row with
+the two allowed moves.
+\end{lemma}
+
+\begin{proof}
+Split each vertex into an entrance and exit joined by a directed
+edge of capacity one when clean, zero otherwise. Use capacity
+$n+1$ on the allowed moves from exits to entrances, from a
+source to all top entrances and from all bottom exits to a sink.
+This is a plane graph. Incoming and outgoing arcs are consecutive
+in the drawing at each split. The integral maximum flow equals
+the desired number of paths. For completeness, augment by unit
+amounts along residual source-to-sink paths until none remains.
+Vertices reachable from the source in the residual graph then
+give a cut of capacity equal to that integral flow. Decompose
+the flow into paths. A single row already gives a cut of
+capacity at most $n$.
+
+\paragraph{Counting directed cuts.}
+A minimum cut can be chosen with both shores connected in the
+underlying undirected graph. Move every disconnected component
+away from the shore whose terminal it does not reach within
+that shore. This only removes crossing edges. A forward crossing
+can only be a split edge, since every other capacity exceeds $n$.
+Let $a$ be the number of such crossings, clean or dirty. Each
+straight column path forces one, hence $a\ge n$.
+
+The total cut length, including reverse crossings, is $O(a)$.
+To check this, put a bookkeeping weight of two on each split
+edge and each terminal arc, and one on each move. Interior
+vertices are balanced except for missing diagonal moves along
+the lateral boundaries. Total absolute imbalance, including the
+terminals, is at most $4n+2N$. Net forward weight across the cut
+is the sum of imbalances on one shore. Since forward weight is
+$2a$, reverse weight is at most $2a+4n+2N$. Each crossing
+contributes at least one to length.
+
+Add an outer edge between the terminals for counting only.
+The connected shores give a bond in the undirected plane graph.
+Its dual is a simple cycle containing the dual of the outer
+edge. This is the standard
+\href{https://jeffe.cs.illinois.edu/teaching/comptop/2023/notes/16-minimum-cut.html}{planar bond--cycle duality}.
+After removing that dual edge one has a simple path between
+the two exterior faces. Interior faces have bounded size:
+before splitting they are parallelograms or faces along a
+terminal fan of bounded length, and splitting at most doubles
+their lengths. The exterior faces have at most $O(N)$ edges
+each and cannot occur internally on this path. Hence there are
+at most $N^{O(1)} C_0^a$ candidate cuts with $a$ forward crossings,
+for a constant $C_0$. This count includes choices of reverse
+crossings. Counting only forward crossings as a connected curve
+would be insufficient.
+
+\paragraph{Local dependence.}
+If the capacity is below $(1-\eta)n$, at least $\eta a$ forward
+crossings must be dirty. From their vertices greedily extract
+at least $\eta a/(8r+1)^2$ with disjoint neighborhoods. A given
+vertex is dirty with probability at most $(4r+1)^2\epsilon$.
+For disjoint neighborhoods the events are independent. Allowing
+all subsets of the $a$ vertices, the chance of any deficient
+cut is bounded by
+\[
+ N^{O(1)}\sum_{a\ge n}
+ \left[2 C_0 \bigl((4r+1)^2\epsilon\bigr)^{\eta/(8r+1)^2}
+ \right]^a .
+\]
+Choose $\epsilon$ so the bracket is below one. This tends to zero.
+\end{proof}
+
+This argument needs only a small fixed fractional loss. For a
+related but different question,
+\href{https://arxiv.org/abs/2612.20385v1}{Zhang}
+studies sharp high-density flow behavior on independent bonds
+with different terminals. Here the capacity belongs to a site,
+neighboring cleanliness events overlap, and each path must advance
+one row per step.
+
+\section{Charging constrained orders}
+
+Let $M$ be the maximum number of the clean paths above. Fix small
+$\eta,\delta$ and then small fixed $\epsilon$ so that
+\[
+ \Lambda=(1-\delta)\ell,\qquad
+                    2r\Lambda(1-\eta)> b .
+\]
+Lemma~\ref{le:paths} gives $\E M\ge(1-\eta)(N-r)(1-o(1))$.
+Choose a family of $M$ paths from the whole input. Crucially,
+the random variable $F$ in Lemma~\ref{le:many} counts \emph{all}
+fresh exposed sites of a fixed direction, determined at the stop.
+The paths give a pointwise lower bound on such counts. We never
+condition the future trials on the paths. Use direction $(1,1)$
+in both arguments.
+
+\subsection{Limited first visits}
+
+Put $a=2r+I$. For $j=1,\ldots,\lfloor(N-r)/a\rfloor$ stop
+when the first $ja-I$ rows are all visited. Row $ja$ is still
+untouched because before the last first visit the earliest
+incomplete row was at most $ja-I-1$. At the preceding stop
+the entire band of rows $[(j-1)a,ja)$ was untouched. The first
+$2r$ rows of this band are now fully visited.
+
+On each clean path take the last $2r$ visited vertices in the
+band, in spatial path order. Each has a hole among its next
+$2r$ path positions. Otherwise it would have at least $2r$
+later visited vertices before the untouched row. The selected
+shifted centers lie in the grid and the seen taps are early.
+Thus $F_j\ge2rM$. Sum (2) over stops. For $m$ such bands,
+\[
+   (p+1)\E W+C\E D
+      \ \ge\ m\left(2r\Lambda\E M-B-1\right).
+\]
+The right side is $\Omega(mN)$ when bands exist. Together with
+the all-order bound this gives $\Omega(N^2/(1+I))$.
+
+\subsection{Limited deliveries}
+
+We need one other estimate. Write $c(i)=i+(r,r)$ here for
+a shifted center. Suppose all the centers $c(i)$ for $i$ in
+a fixed rectangle $U$ must be delivered between two stops.
+Let $A$ count sites in $U$ already visited by the first stop
+with all other taps at their centers early. There is a constant
+$g>0$ lower-bounding the entropy of each such packet when just
+that corner is resampled from $\mu$. Indeed, delay with one
+hole makes the function nonconstant. Both sides of a nontrivial
+partition have probability at least $2^{-c}$.
+
+For $R'$ auxiliary reads and $D'$ replays between the stops,
+\[
+               g\E A\le B+1+(p+1)\E R'+c\E D'.            \tag{3}
+\]
+To see this, condition on all words outside $U$. Give the fast
+state at the first stop and a list of auxiliary replies up to
+the last required delivery. Simulate until all required packets
+are seen, feeding a word with mass $\mu$ the first time each
+site of $U$ is requested in this interval. Encode the remaining
+sites in decreasing coordinate sum, conditioning each word on its
+known packet with the other taps fixed. All those taps are available
+at that step. This is the
+\href{when-both-ends-constrain-spatial-order.pdf}{deferred-answer argument}
+with a correction for repeats. Given all other inputs, the event
+of having visited $i$ by the first stop is independent of its own
+word. Its expected saving from the packet is at least $g$ if its
+other taps are early. A site queried again might forfeit that saving
+in a data-dependent way, but the realized saving is at most $c$.
+Subtract at most $cD'$ before applying the coding inequality.
+
+\paragraph{Sampling.}
+Let $T_t$ be the first time all output rows with index below $t$
+are delivered. Every delivery through that instant has row at most
+$t-1+J$. Put $P=2r+J+d$ for a large fixed integer $d$, and
+sample $t=P,2P,\ldots,mP$, where $m=\lfloor N/P\rfloor-1$
+when positive. Use $T_{(m+1)P}$ as a final endpoint.
+
+At $T_t$, every clean path vertex in rows $[t-r,t+r)$ has
+been visited. Otherwise the already delivered center on row
+$t-1$ in that vertex's column would be missing a tap in a
+window of early words. Search on the path for the first hole
+at a row in $[t+r,t+r+J+d)$.
+\begin{itemize}
+\item If found, select the $2r$ path vertices immediately before
+it. Each is exposed in the chosen direction. They lie in
+$[t-r,t+P-r)$, disjoint across samples.
+\item Otherwise all $d$ path sites in rows $[t+r+J,t+P-r)$ have
+already been visited. Their shifted packets are due strictly
+after $T_t$ and by $T_{t+P}$.
+\end{itemize}
+Let $L_t$ count paths in the second case. Apply (3) to the
+fixed rectangle $[t+r+J,t+P-r)\times[0,N-r)$, containing at
+least $d L_t$ eligible sites. Use all columns of the rectangle
+regardless of the chosen paths.
+
+For each selected vertex in the first case, charge its exposure
+at the first sample after its initial visit, possibly the current
+sample. The later hole was also a hole then. All taps needed for
+cleanliness were early. Selected vertices are distinct, so
+$\sum_j F_j\ge2\sum_t r(M-L_t)$. Sum (2) over intervals ending
+at samples and (3) over disjoint intervals starting at them.
+With $\gamma=2r\Lambda/(dg)$ this yields
+\[
+ (p+1)\E[W+\gamma R]+(C+\gamma c)\E D
+      \ \ge\ m\left[2r\Lambda\E M-(1+\gamma)(B+1)\right] .
+\]
+Choose $d$ large enough that the bracket is $\Omega(N)$.
+All constants are independent of $I,J,N$. Combining with the
+single-stop $\Omega(N)$ result when $N<4P$ gives the required
+$\Omega(N^2/(1+J))$.
+
+\section{Matching programs and interpretation}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+Take the larger of the two lower bounds. They need not hold on
+the same input since each separately bounds the worst-case cost
+of the same program.
+
+For the upper bound use the
+\href{when-both-ends-constrain-spatial-order.pdf}{band program}
+with $h=\min(1+I,1+J-r,N/2)$ new rows per band. When $h\ge2r$
+visit these rows column by column. Prefix each column by the
+last $2r$ sites of the preceding band. These may either be read
+again from the source or saved and restored through auxiliary
+memory. At most $h+r$ output rows are active even at the last
+drain. A ring of $2r(h+2r)+2r+1$ records and $o(N)$ bits of
+other state fit. Charge $O(N)$ per band boundary.
+
+If $h<2r$, one of the ranges is bounded. An auxiliary raster
+ring suffices. For a replay-only implementation one may first
+visit the grid in raster order and then read each window in
+output order. This inefficient program suffices for the
+$O(N^2)$ upper bound. Only first visits are order constrained.
+\end{proof}
+
+\paragraph{What changed relative to the earlier bounds?}
+The \href{memory-across-unfinished-convolution-windows.pdf}{earlier adaptive test}
+requires a small inverse list under every actual completion.
+Here pairwise separation by different completions suffices.
+Even a packet that is constant on every all-early window is
+covered. For instance, emit zero when no special symbol occurs
+and emit the ordered contents otherwise. A single early execution
+cannot reveal the cost of the other possibilities.
+
+\paragraph{Practical limits.}
+The constant $k$ can be enormous, and the argument with clean
+paths is deliberately asymptotic. The
+\href{the-distance-between-activation-scales.pdf}{TAESD example}
+proves a finite one-visit exclusion and exhibits a replay program.
+This theorem does not prove that its 1,418 repeats are optimal.
+At fixed $N$ a direct finite code can be far more informative.
+
+The law assumes a fixed finite alphabet with independent legal
+sites, mandatory complete visits and observable packets. A
+graph with joint input constraints, a free prepass, value-dependent
+omission of sites or an output summary needs a new argument.
+A repeated source read may require more bytes or recomputation
+than an auxiliary access. Equal exponents for their counts say
+nothing about equality of energy, latency or peak storage.
+\end{document}

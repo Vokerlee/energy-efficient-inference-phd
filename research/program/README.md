@@ -9,27 +9,17 @@ derivation collections remain reference material, not required startup reading.
 
 ### Which spatial orders are worth supporting?
 
-[A decoder transfer test](../applications.md#taesd-residual-output)
-includes the residual readout. [Scale spacing](../results.md#distance-between-scales)
-can matter even at the same selector width.
+Use [the two endpoint ranges](../results.md#two-ordered-interfaces)
+to price movement for mandatory packets. [Adaptive replay](../results.md#adaptive-spatial-replay)
+keeps the growth law even if the program can mix rereads and spills.
+[Matched filters](../results.md#two-dense-filters) and
+[scale spacing](../results.md#distance-between-scales) show what
+the receiver test adds to static graph widths.
 
-[Two dense filters](../results.md#two-dense-filters) separate raw ranks
-and actual storage requirements. A consumer of discarded residues
-can invalidate a compiler rewrite.
-
-[Two endpoints](../results.md#two-ordered-interfaces) give a necessary and
-sufficient order range in a one-visit model. Check the actual consumer
-before using a delivery constraint.
-
-[Two software programs](../results.md#neighboring-reductions)
-place the convolution between reductions. The output order
-can determine how much of a saving survives.
-
-[Bounded row choice](../results.md#source-order-and-auxiliary-traffic)
-connects activation rounding to the asymptotic cost of a narrow
-memory path. [Graph feasibility](derivations/producer-order-decision.md)
-checks who can actually supply that order. Start there before
-proposing an extra port or a new instruction.
+[TAESD](../applications.md#taesd-residual-output) tests the residual
+output at a new decoder boundary. [Two reductions](../results.md#neighboring-reductions)
+change the best of two schedules. [Graph feasibility](derivations/producer-order-decision.md)
+must be checked before either result supports hardware.
 
 ### What can replace local memory?
 
