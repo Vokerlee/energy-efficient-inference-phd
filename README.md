@@ -7,6 +7,12 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[What does another activation digit cost?](notes/core/the-distance-between-activation-scales.pdf)
+A frozen prediction on the TAESD block output distinguishes two
+four-bit contracts at 68 KiB. Keeping the unsigned contract,
+a [software alternative](research/applications.md#taesd-residual-output)
+uses 1,418 extra vector visits if a live source exists.
+
 [Two dense filters](notes/core/two-dense-filters-with-different-memory-requirements.pdf)
 have the same nominal dependencies, tap ranks and per-channel
 weight histograms. One admits a small exact record. The other

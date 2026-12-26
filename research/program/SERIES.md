@@ -147,8 +147,8 @@ Each graph needs a route preserving
 live rows. [Windows](history/V2.md#v2-190) bound every spatial
 scan. [Permutations](history/V2.md#v2-191) can preserve
 the raster cost at fixed global counts.
-[Trained taps](history/V3.md#v3-019) pass the numerical
-test on known geometry. [Compilation](history/V2.md#v2-189)
+[Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019)
+checks differ in scope. [Compilation](history/V2.md#v2-189)
 accounts for occupancy and [where data are restored](derivations/activation-record-placement.md).
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),

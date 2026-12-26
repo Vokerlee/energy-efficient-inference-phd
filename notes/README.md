@@ -46,6 +46,9 @@ summary can invalidate this conclusion.
 Step 88 holds the graph and weight histograms fixed. Rounding
 can enable grouped sums, until another consumer needs the residue.
 
+Step 89 tests a different decoder past a skip and ReLU. It
+derives a second decision from the spacing of the possible scales.
+
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
 [Neighboring reductions](supporting/two-orders-between-residual-normalizers.pdf)
@@ -221,6 +224,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 86. [When source order can replace memory traffic](core/when-source-order-can-replace-memory-traffic.pdf) · [TeX](core/when-source-order-can-replace-memory-traffic.tex) | Match auxiliary transfers to the number of selectable rows. Compare a raster with a packed boundary stack and locate the surviving records in a graph. |
 | 87. [When both ends constrain spatial order](core/when-both-ends-constrain-spatial-order.pdf) · [TeX](core/when-both-ends-constrain-spatial-order.tex) | Derive the optimal growth rate with two bounded orders. Count deferred answers separately from unfinished windows, even if ordinary early inputs give constant packets. |
 | 88. [Two dense filters with different memory requirements](core/two-dense-filters-with-different-memory-requirements.pdf) · [TeX](core/two-dense-filters-with-different-memory-requirements.tex) | Separate optimal traffic at identical tap ranks, degrees, channel histograms and widths. Recover the obstruction by adding a reader of the discarded residue. |
+| 89. [The distance between activation scales](core/the-distance-between-activation-scales.pdf) · [TeX](core/the-distance-between-activation-scales.tex) | A prediction on TAESD survives the skip and ReLU. At fixed arithmetic even two possible scales can require different stores depending on their spacing. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

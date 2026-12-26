@@ -4,6 +4,12 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[TAESD after skip and ReLU](https://github.com/Vokerlee/tensor-inference-experiments/blob/5c4f7a2e160e7652ac187a6f8e28c078afa0f2e0/reports/statistics/2026-12-26-taesd-receiver/README.md)
+checks 2,880 receiver conditions and three schedules.
+At 68 KiB the range 0–7 fits one pass and 0–15 does not.
+An addressable source permits the latter with 1,418 extra visits.
+[Scope](../research/applications.md#taesd-residual-output)
+
 [Full fragment accounting](../research/applications.md#two-normalizers)
 adds the skip, two reductions and an addressable input. It qualifies
 the isolated result below. A tree of ordered row halves and an

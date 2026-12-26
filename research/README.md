@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[An independent decoder](applications.md#taesd-residual-output)
+tests the receiver through a skip and ReLU. [Scale spacing](results.md#distance-between-scales)
+gives a further deduction at unchanged arithmetic.
+
 [Equal nominal graphs](results.md#two-dense-filters) can require different
 buffers. A second reader of the rounding residue changes the decision.
 
