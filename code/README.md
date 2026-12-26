@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Held-out expansion](https://github.com/Vokerlee/tensor-inference-experiments/blob/4fa6c806eb2e36a7111340d02981d7e6a3f2cf62/reports/statistics/2026-12-26-context-expansion/README.md)
+checks four cross minors, then compares projected outputs with
+and without a common update. The [finite decision](../research/applications.md#context-expansion)
+precedes normalization.
+
 [Shared-source context](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/README.md)
 connects a frozen rank and BF16 test to a subsequent
 [full-domain decision](../research/applications.md#shared-source-context).

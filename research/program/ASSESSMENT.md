@@ -35,7 +35,7 @@ packing criterion and a code when the reads are nested.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Turn [fused rates](history/V2.md#v2-194) into a finite choice.
+**Missing.** At fixed owners, price the order of information.
 
 **Reviewed through.** [V1-046](history/V1.md#v1-046).
 
@@ -65,15 +65,15 @@ when packets are required.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Bridge the asymptotic rule to a finite design.
+**Missing.** [Anchors](history/V3.md#v3-022) price a finite case. Resolve feedback.
 
 **Reviewed through.** [V2-194](history/V2.md#v2-194).
 
 ## V3
 
-**Answer.** [Shared context](history/V3.md#v3-021) predicted a
-placement separation through two trained projections and a
-nonlinear residual. A [decoder transfer](history/V3.md#v3-020) predicted
+**Answer.** [One expansion](history/V3.md#v3-022) absorbs an
+update at two predicted finite prices. [Context alone](history/V3.md#v3-021)
+separates placements. A [decoder transfer](history/V3.md#v3-020) predicted
 a memory exclusion after skip and ReLU. The [earlier test](history/V3.md#v3-019)
 used another filter on known geometry.
 A stable aggregate width does not imply stable
@@ -97,9 +97,9 @@ show when ordinary scheduling can match a floor or need fallback.
 within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
-**Missing.** Decide when upstream production preserves the gain.
+**Missing.** Test a change at fixed final ownership.
 
-**Reviewed through.** [V3-021](history/V3.md#v3-021).
+**Reviewed through.** [V3-022](history/V3.md#v3-022).
 
 ## V4
 

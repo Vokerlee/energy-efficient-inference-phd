@@ -7,6 +7,8 @@
 [Only final answers](results.md#only-the-fused-answers) separates
 the pointwise and remaining interactions without requiring their
 separate recovery. The rate test covers normalization and pooling.
+[A finite accumulator](applications.md#context-expansion)
+absorbs the whole global update in the mandatory exchange.
 
 [Joint synthesis](results.md#choosing-positions-jointly) selects
 positions using two neighboring reads. A matching lower bound
