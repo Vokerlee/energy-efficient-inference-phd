@@ -101,6 +101,7 @@
 | 2003 | [Counterexample-Guided Abstraction Refinement for Symbolic Model Checking](../papers/2003-clarke-cegar.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2003 | [When Does Non-Negative Matrix Factorization Give a Correct Decomposition into Parts?](../papers/2003-donoho-nmf-geometry.md) | [09](../topics/09-adaptive-low-rank-computation.md) |
 | 2003 | [Adaptive Finite Element Methods for Partial Differential Equations](../papers/2003-rannacher-adaptive-fem.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2003 | [Matroid intersection](../papers/2003-schrijver-matroid-intersection.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2003 | [SMARTS: Accelerating Microarchitecture Simulation via Rigorous Statistical Sampling](../papers/2003-wunderlich-smarts.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2003 | [Performance Assessment of Multiobjective Optimizers: An Analysis and Review](../papers/2003-zitzler-epsilon-indicator.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2004 | [Approximating Extent Measures of Points](../papers/2004-agarwal-extent-kernels.md) | [12](../topics/12-adaptive-execution-control.md) |
